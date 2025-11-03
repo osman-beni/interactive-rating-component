@@ -1,0 +1,155 @@
+/* overpass-latin-wght-normal */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/overpass:vf@latest/latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer reset, theme, base, layout, modules, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: unset;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  img,
+  picture,
+  svg,
+  canvas {
+    display: block;
+    max-inline-size: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  body {
+    padding-inline: var(--size-4);
+    background-color: var(--gray-11);
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    font-family: "Overpass";
+  }
+}
+
+@layer modules {
+  .card {
+    background-color: var(--gray-10);
+    border-radius: var(--radius-3);
+    padding: var(--size-6);
+  }
+
+  .icon-star-container {
+    background-color: var(--gray-9);
+    display: inline-flex;
+    padding: var(--size-2);
+    border-radius: var(--radius-round);
+  }
+
+  .card h2 {
+    color: var(--gray-0);
+  }
+
+  .card p {
+    color: var(--gray-6);
+    max-width: var(--size-px-14);
+    line-height: var(--font-lineheight-4);
+  }
+
+  .rating-options {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .rating-btn {
+    height: var(--size-8);
+    width: var(--size-8);
+    border-radius: var(--radius-round);
+    background-color: var(--gray-9);
+    color: var(--gray-3);
+    border: none;
+    cursor: pointer;
+  }
+
+  .rating-btn.selected {
+    background-color: var(--gray-0);
+    color: var(--gray-11);
+  }
+
+  .rating-btn:hover {
+    background-color: var(--orange-8);
+    color: var(--gray-11);
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: var(--size-4);
+    border-radius: var(--radius-round);
+    height: var(--size-8);
+    border: none;
+    background-color: var(--orange-8);
+    color: var(--gray-11);
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: var(--font-letterspacing-4);
+  }
+
+  .submit-btn:hover {
+    background-color: var(--gray-0);
+  }
+
+  /* Thank You State */
+  .thankyou-state {
+    text-align: center;
+  }
+
+  .illustration-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .selected-text-container {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--size-3);
+  }
+
+  .thankyou-state .selected-text {
+    background-color: var(--gray-9);
+    color: var(--orange-4);
+    border-radius: var(--radius-round);
+    padding: var(--size-1) var(--size-3);
+  }
+}
